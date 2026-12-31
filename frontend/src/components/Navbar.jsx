@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Search, Upload, Shield, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { Search, Upload, Shield, ShieldCheck, Sun, Moon } from 'lucide-react';
 
 export default function Navbar({
   searchQuery,
@@ -13,11 +13,13 @@ export default function Navbar({
   return (
     <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 transition-colors">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        {/* Left: Brand Logo */}
+        {/* Left: Custom Brand Logo */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="bg-indigo-600 text-white p-2 rounded-xl shadow-xs">
-            <GraduationCap className="w-5 h-5" />
-          </div>
+          <img
+            src="/logo.svg"
+            alt="RKStudypoint Logo"
+            className="w-10 h-10 rounded-xl shadow-xs object-contain bg-white"
+          />
           <div className="leading-tight">
             <div className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
               RK<span className="text-indigo-600 dark:text-indigo-400">Studypoint</span>

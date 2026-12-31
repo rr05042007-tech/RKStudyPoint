@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  GraduationCap,
   Mail,
   Phone,
   MapPin,
@@ -14,19 +13,21 @@ import {
 // Update both team members' details and photo paths below
 const CREATORS = [
   {
-    name: 'Rohit (RK)',
+    name: 'Rohit Kumar (RK)',
     role: 'Founder & Full-Stack Developer',
+    photo: '/team/rohit.jpg',
     initials: 'RK',
-    email: 'rohit.rajput978387@gmail.com',
-    phone: '+91 9783871391',
+    email: 'contact@rkstudypoint.in',
+    phone: '+91 98765 43210',
     location: 'Jaipur, Rajasthan, India',
   },
   {
-    name: 'Kanchan Prajapat',
+    name: 'Co-Founder Name',
     role: 'Co-Founder & Content Lead',
-    initials: 'KP',
-    email: 'kanchanprajapat208@gmail.com',
-    phone: '+91 9257794431',
+    photo: '/team/partner.jpg',
+    initials: 'CF',
+    email: 'partner@rkstudypoint.in',
+    phone: '+91 98765 43211',
     location: 'Jaipur, Rajasthan, India',
   },
 ];
@@ -35,7 +36,7 @@ const POLICY_DOCS = {
   about: {
     title: 'About RKStudypoint',
     content:
-      'RKStudypoint is a student-first open educational platform designed and developed to support learners from Class 8th to 12th. Our goal is to provide free chapter-wise handmade notes, previous-year question papers (PYQs), and curated video lectures across CBSE, RBSE, ICSE, and all Indian state boards in a clean, distraction-free interface.',
+      'RKStudypoint is a student-first open educational platform designed and developed to support learners from Class 8th to 12th. Our goal is to provide free chapter-wise handmade notes, previous-year question papers (PYQs), official syllabus PDFs, and curated video lectures across CBSE, RBSE, ICSE, and all Indian state boards in a clean, distraction-free interface.',
   },
   privacy: {
     title: 'Privacy Policy',
@@ -45,7 +46,7 @@ const POLICY_DOCS = {
   disclaimer: {
     title: 'Educational Disclaimer',
     content:
-      'All study notes, question papers, and video lecture links on RKStudypoint are shared strictly for educational and exam preparation purposes. Contributors are requested to upload only original handmade notes or publicly available board exam papers. For content feedback or removal requests, please reach out using the developer contact details provided in the footer.',
+      'All study notes, syllabus files, question papers, and video lecture links on RKStudypoint are shared strictly for educational and exam preparation purposes. Contributors are requested to upload only original handmade notes or publicly available board exam papers. For content feedback or removal requests, please reach out using the developer contact details provided in the footer.',
   },
 };
 
@@ -80,15 +81,17 @@ export default function Footer({ onNavigateTab }) {
           {/* Column 1: Brand & Mission */}
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="bg-indigo-600 text-white p-2 rounded-xl">
-                <GraduationCap className="w-5 h-5" />
-              </div>
+              <img
+                src="/logo.svg"
+                alt="RKStudypoint Logo"
+                className="w-10 h-10 rounded-xl object-contain bg-white"
+              />
               <span className="font-extrabold text-xl tracking-tight text-white">
                 RK<span className="text-indigo-400">Studypoint</span>
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              An open digital study library for Classes 8th to 12th offering free handwritten notes, previous-year board question papers (PYQs), and topic-wise video lectures across India.
+              An open digital study library for Classes 8th to 12th offering free handwritten notes, official syllabus PDFs, previous-year board question papers (PYQs), and topic-wise video lectures across India.
             </p>
             <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
               <button
@@ -133,6 +136,18 @@ export default function Footer({ onNavigateTab }) {
                   className="hover:text-white cursor-pointer"
                 >
                   Chapter Notes
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigateTab?.('SYLLABUS');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-white cursor-pointer"
+                >
+                  Official Syllabus
                 </button>
               </li>
               <li>
@@ -187,7 +202,6 @@ export default function Footer({ onNavigateTab }) {
                   key={person.email}
                   className="bg-slate-800/70 rounded-2xl border border-slate-700/80 p-4 space-y-3"
                 >
-                  {/* Photo + Name + Role */}
                   <div className="flex items-center gap-3">
                     <CreatorAvatar
                       photo={person.photo}
@@ -204,7 +218,6 @@ export default function Footer({ onNavigateTab }) {
                     </div>
                   </div>
 
-                  {/* Contact Info */}
                   <div className="space-y-1.5 pt-2 border-t border-slate-700/60 text-xs text-slate-300">
                     <a
                       href={`mailto:${person.email}`}
