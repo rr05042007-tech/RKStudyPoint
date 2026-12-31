@@ -14,21 +14,21 @@ import {
 // Update both team members' details and photo paths below
 const CREATORS = [
   {
-    name: 'Rohit Kumar (RK)',
+    name: 'Rohit (RK)',
     role: 'Founder & Full-Stack Developer',
     photo: '/team/rohit.jpg',
     initials: 'RK',
-    email: 'contact@rkstudypoint.in',
-    phone: '+91 98765 43210',
+    email: 'rohit.rajput978387@gmail.com',
+    phone: '+91 9783871391',
     location: 'Jaipur, Rajasthan, India',
   },
   {
-    name: 'Co-Founder Name',
+    name: 'Kanchan Prajapat',
     role: 'Co-Founder & Content Lead',
     photo: '/team/partner.jpg',
     initials: 'CF',
-    email: 'partner@rkstudypoint.in',
-    phone: '+91 98765 43211',
+    email: 'kanchanprajapat208@gmail.com',
+    phone: '+91 9257794431',
     location: 'Jaipur, Rajasthan, India',
   },
 ];
