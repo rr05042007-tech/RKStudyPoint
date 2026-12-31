@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  GraduationCap,
   Mail,
   Phone,
   MapPin,
@@ -81,11 +82,9 @@ export default function Footer({ onNavigateTab }) {
           {/* Column 1: Brand & Mission */}
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center gap-2.5">
-              <img
-                src="/logo.svg"
-                alt="RKStudypoint Logo"
-                className="w-10 h-10 rounded-xl object-contain bg-white"
-              />
+              <div className="bg-indigo-600 text-white p-2 rounded-xl">
+                <GraduationCap className="w-5 h-5" />
+              </div>
               <span className="font-extrabold text-xl tracking-tight text-white">
                 RK<span className="text-indigo-400">Studypoint</span>
               </span>
