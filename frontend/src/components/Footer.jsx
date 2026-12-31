@@ -26,7 +26,7 @@ const CREATORS = [
     name: 'Kanchan Prajapat',
     role: 'Co-Founder & Content Lead',
     photo: '/team/partner.jpg',
-    initials: 'CF',
+    initials: 'KP',
     email: 'kanchanprajapat208@gmail.com',
     phone: '+91 9257794431',
     location: 'Jaipur, Rajasthan, India',
