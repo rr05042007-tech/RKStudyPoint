@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+const API_BASE = 'https://rkstudypoint.onrender.com';
+
 
 // Helper: JWT token headers generate karne ke liye
 const getAuthHeaders = (isFormData = false) => {
