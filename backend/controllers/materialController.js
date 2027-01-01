@@ -1,6 +1,11 @@
-const fs = require('fs');
-const path = require('path');
 const pool = require('../config/db');
+const { createClient } = require('@supabase/supabase-js');
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_KEY
+);
+const BUCKET_NAME = 'study-pdfs';
 
 // 1. GET All Materials (Filtered)
 const getMaterials = async (req, res) => {
@@ -46,7 +51,7 @@ const getMaterials = async (req, res) => {
   }
 };
 
-// 2. POST Create New Material (Open Upload)
+// 2. POST Create New Material + Upload PDF to Supabase Cloud Storage
 const createMaterial = async (req, res) => {
   try {
     const {
@@ -76,10 +81,30 @@ const createMaterial = async (req, res) => {
       uploaded_by = userRes.rows[0].id;
     }
 
-    const pdf_name = req.file ? req.file.originalname : null;
-    const pdf_url = req.file
-      ? `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`
-      : null;
+    let pdf_name = null;
+    let pdf_url = null;
+
+    if (req.file) {
+      pdf_name = req.file.originalname;
+      const safeFileName = `${Date.now()}-${req.file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET_NAME)
+        .upload(safeFileName, req.file.buffer, {
+          contentType: 'application/pdf',
+          upsert: false,
+        });
+
+      if (uploadError) {
+        throw new Error(`Supabase Storage upload failed: ${uploadError.message}`);
+      }
+
+      const { data: publicData } = supabase.storage
+        .from(BUCKET_NAME)
+        .getPublicUrl(safeFileName);
+
+      pdf_url = publicData.publicUrl;
+    }
 
     const result = await pool.query(
       `INSERT INTO study_materials
@@ -110,9 +135,7 @@ const createMaterial = async (req, res) => {
   }
 };
 
-module.exports = { getMaterials, createMaterial };
-
-// 3. DELETE Material (Admin Secret Key Protected)
+// 3. DELETE Material (From Supabase Storage + PostgreSQL)
 const deleteMaterial = async (req, res) => {
   try {
     const adminKey = req.headers['x-admin-key'];
@@ -128,12 +151,11 @@ const deleteMaterial = async (req, res) => {
       return res.status(404).json({ error: 'Material not found' });
     }
 
-    // Local SSD uploads folder se PDF file delete karein
-    if (item.pdf_url) {
-      const filename = path.basename(item.pdf_url);
-      const filePath = path.join(__dirname, '..', 'uploads', filename);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
+    // Supabase Storage bucket se PDF file delete karein
+    if (item.pdf_url && item.pdf_url.includes(`/${BUCKET_NAME}/`)) {
+      const storagePath = item.pdf_url.split(`/${BUCKET_NAME}/`)[1];
+      if (storagePath) {
+        await supabase.storage.from(BUCKET_NAME).remove([storagePath]);
       }
     }
 
@@ -147,4 +169,3 @@ const deleteMaterial = async (req, res) => {
 };
 
 module.exports = { getMaterials, createMaterial, deleteMaterial };
-
